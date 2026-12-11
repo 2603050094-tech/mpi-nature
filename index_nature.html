@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocabExplore – Nature Edition</title>
+<style>
+:root{--forest:#2f5d3a;--deep:#1f4129;--sage:#a9bfa0;--cream:#faf5e6;--brown:#7a5a3a;--beige:#eadfc8;--sun:#f2cf5b;--ink:#2b2a22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "Trebuchet MS",Verdana,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--deep);margin:0 0 .4em}
+nav{position:sticky;top:0;z-index:20;background:var(--deep);display:flex;flex-wrap:wrap;gap:2px;padding:6px 8px;justify-content:center}
+nav a{color:var(--cream);text-decoration:none;padding:6px 10px;border-radius:14px;font-size:.88rem}
+nav a:hover,nav a:focus-visible{background:var(--sun);color:var(--deep);outline:none}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:70px 20px 150px;background:linear-gradient(#8ecae6 0%,#d9efd0 60%,#f6e9b0 100%)}
+.hero h1{color:#fff;font-size:clamp(2.4rem,8vw,4.5rem);text-shadow:0 2px 6px rgba(31,65,41,.55)}
+.hero p{max-width:620px;margin:.6em auto;color:var(--deep);font-size:1.1rem;background:rgba(250,245,230,.82);padding:12px 16px;border-radius:14px}
+.hero .sub{font-family:Georgia,serif;font-size:1.4rem;color:var(--deep);background:none;font-style:italic}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:150px}
+.fly{position:absolute;font-size:1.8rem;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(18px,-14px) rotate(8deg)}}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--sun);color:var(--deep);font:inherit;font-weight:bold;padding:10px 20px;border-radius:24px;text-decoration:none;box-shadow:0 3px 0 var(--brown)}
+.btn:hover{filter:brightness(1.06)}.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.btn.s{padding:6px 12px;font-size:.85rem;box-shadow:0 2px 0 var(--brown)}
+.btn.g{background:var(--forest);color:#fff}.btn.r{background:#e8b8a0}
+section.sec{max-width:1100px;margin:0 auto;padding:36px 16px}
+.paper{background:#fff9ea;border:2px solid var(--beige);border-radius:16px;padding:18px;box-shadow:0 2px 0 var(--sage)}
+label{display:block;font-weight:bold;margin:10px 0 3px;color:var(--brown)}
+input[type=text],input[type=date],textarea,select{width:100%;padding:9px 11px;border:2px solid var(--sage);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:#fff9ea;border:2px solid var(--beige);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card.on{border-color:var(--forest);box-shadow:0 0 0 3px var(--sun)}
+.card.mastered{border-color:var(--forest)}
+.ill{height:120px;display:flex;align-items:center;justify-content:center;font-size:2.7rem;letter-spacing:6px}
+.b0{background:linear-gradient(#bfe3f5,#d8efc8)}.b1{background:linear-gradient(#cfe8c0,#a9bfa0)}.b2{background:linear-gradient(#fbe9a8,#f0d3a0)}.b3{background:linear-gradient(#c5d3dc,#b5cfc0)}.b4{background:linear-gradient(#fcd9a8,#e9e2b8)}
+.cb{padding:12px 14px;flex:1}
+.cb h3{font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tag{font:.72rem Trebuchet MS,sans-serif;background:var(--sage);color:var(--deep);padding:2px 8px;border-radius:10px}
+.ipa{color:var(--brown);font-style:italic}
+.row{margin:4px 0;font-size:.93rem}.row b{color:var(--forest)}
+.audio{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.audio button.play{animation:pl 1s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(242,207,91,.7)}}
+.chk{display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0}.chk label{display:inline-flex;gap:4px;align-items:center;margin:0;font-weight:normal;color:var(--ink);font-size:.88rem}
+.bar{height:22px;background:var(--beige);border-radius:12px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--forest),#7bb661);transition:width .4s}
+.stat{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}.stat b{font:bold 2.4rem Georgia,serif;color:var(--forest)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--sage);background:#fff;border-radius:16px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+.chip.m{background:var(--forest);border-color:var(--forest);color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--beige);padding:8px;text-align:left;vertical-align:top;font-size:.92rem}
+th{background:var(--sage);color:var(--deep)}
+.wrap{overflow-x:auto}
+.entry{border-left:5px solid var(--sun);background:#fff;padding:10px 12px;margin:10px 0;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:20px;z-index:50;display:none;max-width:90%;text-align:center}
+.warn{background:#fff3c4;border:2px solid var(--sun);border-radius:12px;padding:8px 12px;margin:8px 0;display:none}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.search input{flex:1;min-width:200px}
+footer{background:var(--deep);color:var(--sage);text-align:center;padding:20px}
+@media(max-width:600px){nav a{padding:5px 7px;font-size:.78rem}.hero{padding-bottom:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+<a href="#home">Home</a><a href="#identity">Student Identity</a><a href="#vocab">Vocabulary</a><a href="#progress">Progress</a><a href="#journal">Weekly Journal</a><a href="#assess">Self-Assessment</a><a href="#submit">Submit Logbook</a><a href="#teacher">Teacher Dashboard</a>
+</nav>
+
+<header class="hero" id="home">
+<span class="fly" style="left:10%;top:22%">🦋</span><span class="fly" style="right:12%;top:30%;animation-delay:1.5s">🦋</span><span class="fly" style="left:28%;top:12%;animation-delay:3s">☀️</span><span class="fly" style="right:30%;top:10%;animation-delay:2s">☁️</span>
+<h1>VocabExplore</h1>
+<p class="sub">Explore Words, Discover Nature!</p>
+<p>Welcome to your nature vocabulary adventure! Learn 30 English words related to forests, mountains, rivers, plants, animals, weather, and the environment.</p>
+<p style="background:none"><a class="btn" href="#identity">Start Learning</a></p>
+<svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 150V80L150 20 280 90 420 30 560 95 700 40 860 100 1010 35 1200 90V150Z" fill="#a9bfa0"/>
+<path d="M0 150V110C100 90 200 120 320 105S560 90 700 110 980 95 1200 110V150Z" fill="#5f9a62"/>
+<g fill="#2f5d3a"><path d="M60 150l25-70 25 70zM130 150l20-55 20 55zM240 150l28-75 28 75zM900 150l25-70 25 70zM990 150l20-55 20 55zM1100 150l28-75 28 75z"/></g>
+<g><circle cx="400" cy="135" r="6" fill="#f2cf5b"/><circle cx="520" cy="140" r="6" fill="#e58fb0"/><circle cx="660" cy="132" r="6" fill="#f2cf5b"/><circle cx="780" cy="140" r="6" fill="#fff"/></g>
+</svg>
+</header>
+
+<section class="sec" id="identity">
+<h2>🌿 Student Identity</h2>
+<div class="paper">
+<p>Project: Vocabulary Building – Final Project · Nature Edition · English – Indonesian</p>
+<label for="fName">Full Name</label><input type="text" id="fName" data-id="name" autocomplete="name">
+<label for="fClass">Class / Semester</label><input type="text" id="fClass" data-id="cls">
+<label for="fCourse">Course Name</label><input type="text" id="fCourse" data-id="course">
+<p style="margin-bottom:0"><span id="idSaved" style="color:var(--forest)"></span></p>
+</div>
+</section>
+
+<section class="sec" id="vocab">
+<h2>🍃 Vocabulary Learning – Nature</h2>
+<div class="search"><input type="text" id="q" placeholder="Search a word, meaning, or definition…" aria-label="Search vocabulary"><button class="btn g s" id="clr">Clear</button><button class="btn r s" id="stopAll">⏹ Stop Audio</button></div>
+<div class="warn" id="warn"></div>
+<p id="count" aria-live="polite"></p>
+<div class="grid" id="cards"></div>
+</section>
+
+<section class="sec" id="progress">
+<h2>🌱 Progress Tracker</h2>
+<div class="paper">
+<div class="stat"><b id="pN">0</b><span>of 30 words mastered</span><b id="pP">0%</b><span>complete</span></div>
+<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pBar"><i id="pFill"></i></div>
+<p id="pMsg"></p>
+<p>Tap a word to mark or unmark it as mastered:</p>
+<div class="chips" id="chips"></div>
+</div>
+</section>
+
+<section class="sec" id="journal">
+<h2>📖 Weekly Learning Journal</h2>
+<div class="paper">
+<label for="jDate">Date</label><input type="date" id="jDate">
+<label for="jVocab">Vocabulary Learned</label><input type="text" id="jVocab" placeholder="e.g. forest, river, leaf">
+<label for="jAct">Learning Activities / Usage Context</label><textarea id="jAct"></textarea>
+<label for="jNote">Difficulties / Notes</label><textarea id="jNote"></textarea>
+<p><button class="btn" id="jAdd">Submit Journal Entry</button></p>
+</div>
+<div id="jList"></div>
+</section>
+
+<section class="sec" id="assess">
+<h2>🌼 Self-Assessment and Reflection</h2>
+<div class="paper wrap">
+<table><thead><tr><th>Statement</th><th>Not Yet</th><th>Satisfactory</th><th>Good</th></tr></thead><tbody id="aBody"></tbody></table>
+</div>
+<div class="paper" style="margin-top:14px">
+<h3>Reflection</h3>
+<label for="r1">Words I Remember Most Easily and Why</label><textarea id="r1" data-r="r1"></textarea>
+<label for="r2">Difficult Words and My Learning Plan</label><textarea id="r2" data-r="r2"></textarea>
+<label for="r3">What I Want to Improve in the Next Part</label><textarea id="r3" data-r="r3"></textarea>
+</div>
+</section>
+
+<section class="sec" id="submit">
+<h2>🦉 Submit My Logbook</h2>
+<div class="paper">
+<p>Your submission includes your identity, vocabulary practice, learning progress, weekly journal, self-assessment, and reflection.</p>
+<div id="sumPrev"></div>
+<p><button class="btn g" id="subBtn">Submit My Logbook</button></p>
+<p id="subMsg" aria-live="polite" style="color:var(--forest);font-weight:bold"></p>
+</div>
+</section>
+
+<section class="sec" id="teacher">
+<h2>🌳 Teacher Dashboard</h2>
+<div class="paper">
+<p><button class="btn g s" id="csv">⬇ Download CSV</button> <button class="btn s" id="refresh">Refresh</button> <button class="btn r s" id="clearSub">Delete All Submissions</button></p>
+<div class="wrap"><table><thead><tr><th>#</th><th>Student Name</th><th>Class</th><th>Mastered Words</th><th>Submission Date</th><th>Details</th></tr></thead><tbody id="tBody"></tbody></table></div>
+<div id="detail"></div>
+</div>
+</section>
+
+<footer>🌲 VocabExplore – Nature Edition · Vocabulary Building Final Project 🌲</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var RAW=[
+"Forest|Noun|/ˈfɒrɪst/|Hutan|A large area covered with many trees and other plants.|Many birds live in the forest.|Banyak burung hidup di hutan.|🌲🌳🌲|1",
+"Mountain|Noun|/ˈmaʊntən/|Gunung|A very high area of land with steep sides.|We can see the mountain from our village.|Kami bisa melihat gunung dari desa kami.|🏔️⛰️🌤️|0",
+"River|Noun|/ˈrɪvə(r)/|Sungai|A natural stream of water that flows across land.|The river flows behind the school.|Sungai mengalir di belakang sekolah.|🏞️💧🌿|0",
+"Waterfall|Noun|/ˈwɔːtəfɔːl/|Air terjun|Water that falls from a high place, usually over rocks.|The waterfall looks beautiful after the rain.|Air terjun itu terlihat indah setelah hujan.|💦🪨🌿|3",
+"Beach|Noun|/biːtʃ/|Pantai|An area of sand or small stones beside the sea.|We collect shells on the beach.|Kami mengumpulkan kerang di pantai.|🏖️🐚🌴|2",
+"Island|Noun|/ˈaɪlənd/|Pulau|A piece of land completely surrounded by water.|The island is surrounded by clear water.|Pulau itu dikelilingi air jernih.|🏝️🌴☀️|0",
+"Ocean|Noun|/ˈəʊʃən/|Samudra|A very large area of salt water.|The ocean is home to many living things.|Samudra adalah rumah bagi banyak makhluk hidup.|🌊🐋🐟|0",
+"Soil|Noun|/sɔɪl/|Tanah|The top layer of the earth where plants grow.|Healthy soil helps plants grow.|Tanah yang subur membantu tanaman tumbuh.|🌱🪱🪴|2",
+"Leaf|Noun|/liːf/|Daun|A flat, usually green part of a plant.|A green leaf fell from the tree.|Sehelai daun hijau jatuh dari pohon.|🍃🌿🍀|1",
+"Root|Noun|/ruːt/|Akar|The part of a plant that usually grows under the ground.|The roots absorb water from the soil.|Akar menyerap air dari tanah.|🌱🥕🪱|4",
+"Branch|Noun|/brɑːntʃ/|Ranting atau cabang|A part of a tree that grows out from its trunk.|A squirrel sits on the branch.|Seekor tupai duduk di dahan.|🌳🐿️🍂|1",
+"Flower|Noun|/ˈflaʊə(r)/|Bunga|The colorful part of a plant that can produce seeds.|The flower attracts butterflies.|Bunga itu menarik kupu-kupu.|🌸🌼🌺|4",
+"Seed|Noun|/siːd/|Biji|The part of a plant from which a new plant can grow.|We plant a seed in the garden.|Kami menanam biji di kebun.|🌰🌱🫘|2",
+"Rainforest|Noun|/ˈreɪnfɒrɪst/|Hutan hujan|A thick forest in a region with a lot of rain.|Many rare animals live in the rainforest.|Banyak hewan langka hidup di hutan hujan.|🌴🦜🌧️|3",
+"Desert|Noun|/ˈdezət/|Gurun|A very dry area that receives little rain.|Some plants can survive in the desert.|Beberapa tanaman dapat bertahan hidup di gurun.|🏜️🌵🐪|2",
+"Wildlife|Noun|/ˈwaɪldlaɪf/|Satwa liar|Animals and plants that live in nature, not under human care.|We should protect wildlife.|Kita harus melindungi satwa liar.|🦁🦒🐘|1",
+"Butterfly|Noun|/ˈbʌtəflaɪ/|Kupu-kupu|An insect with large, often colorful wings.|A butterfly lands on the flower.|Seekor kupu-kupu hinggap di bunga.|🦋🌸🦋|0",
+"Eagle|Noun|/ˈiːɡəl/|Elang|A large bird of prey with a strong beak and sharp eyesight.|An eagle flies high above the trees.|Seekor elang terbang tinggi di atas pepohonan.|🦅☁️🌲|0",
+"Turtle|Noun|/ˈtɜːtəl/|Kura-kura atau penyu|A reptile with a hard shell that protects its body.|The turtle moves slowly across the sand.|Penyu itu bergerak perlahan melintasi pasir.|🐢🏖️🐚|2",
+"Deer|Noun|/dɪə(r)/|Rusa|A wild animal with long legs; males of many species have antlers.|A deer drinks water near the river.|Seekor rusa minum di dekat sungai.|🦌🏞️💧|1",
+"Bamboo|Noun|/ˌbæmˈbuː/|Bambu|A tall plant with hollow, jointed stems.|Pandas eat bamboo.|Panda memakan bambu.|🎋🐼🎍|1",
+"Moss|Noun|/mɒs/|Lumut|A small, soft green plant that grows in damp places.|Moss covers the wet rock.|Lumut menutupi batu yang basah.|🪨🌿🍄|3",
+"Climate|Noun|/ˈklaɪmət/|Iklim|The usual weather conditions of a place over a long time.|The climate here is warm and humid.|Iklim di sini hangat dan lembap.|☀️❄️🌧️🌡️|4",
+"Weather|Noun|/ˈweðə(r)/|Cuaca|The condition of the air outside at a particular time.|The weather is sunny today.|Cuaca hari ini cerah.|☀️⛅🌈|0",
+"Breeze|Noun|/briːz/|Angin sepoi-sepoi|A light and gentle wind.|A cool breeze comes from the sea.|Angin sepoi-sepoi yang sejuk datang dari laut.|🍃💨🌾|0",
+"Rainfall|Noun|/ˈreɪnfɔːl/|Curah hujan|The amount of rain that falls in an area.|Heavy rainfall fills the small lake.|Curah hujan yang tinggi memenuhi danau kecil.|🌧️☔💧|3",
+"Recycle|Verb|/ˌriːˈsaɪkəl/|Mendaur ulang|To process used materials so they can be used again.|We recycle plastic bottles at school.|Kami mendaur ulang botol plastik di sekolah.|♻️🍾🥫|1",
+"Protect|Verb|/prəˈtekt/|Melindungi|To keep someone or something safe from harm.|We must protect endangered animals.|Kita harus melindungi hewan yang terancam punah.|🤝🌍🦉|4",
+"Bloom|Verb|/bluːm/|Mekar|To produce flowers or open into a flower.|The flowers bloom in the rainy season.|Bunga-bunga mekar pada musim hujan.|🌷🌸🌻|4",
+"Fresh|Adjective|/freʃ/|Segar|Clean, cool, or recently produced; not stale.|We breathe fresh air in the countryside.|Kami menghirup udara segar di pedesaan.|🌳🍃💧|1"
+];
+var V=RAW.map(function(l){var p=l.split("|");return{w:p[0],pos:p[1],ipa:p[2],mean:p[3],def:p[4],ex:p[5],tr:p[6],ill:p[7],bg:p[8]}});
+var AS=["I can read the 30 nature words aloud correctly.","I understand the meaning of each nature word.","I can spell the nature words correctly.","I can use the nature words in my own sentences.","I can tell the part of speech of each word.","I practice my vocabulary regularly."];
+var KEY="vocabexplore_nature_v1",SUBKEY="vocabexplore_nature_submissions_v1";
+var S={id:{name:"",cls:"",course:""},v:{},j:[],a:{},r:{r1:"",r2:"",r3:""}};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s){S.id=s.id||S.id;S.v=s.v||{};S.j=s.j||[];S.a=s.a||{};S.r=s.r||S.r}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Could not save: browser storage is unavailable.")}}
+function getSubs(){try{return JSON.parse(localStorage.getItem(SUBKEY))||[]}catch(e){return[]}}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(function(){t.style.display="none"},3200)}
+function ent(w){return S.v[w]||(S.v[w]={txt:"",date:"",r:false,w:false,u:false,m:false})}
+function mastered(){return V.filter(function(x){return ent(x.w).m}).length}
+
+/* ---------- AUDIO (Web Speech API) ---------- */
+var SUP="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window,curBtn=null,curCard=null;
+function voice(){var vs=SUP?speechSynthesis.getVoices():[];var f=function(t){return vs.filter(function(v){return v.lang.replace("_","-").toLowerCase().indexOf(t)===0})};return f("en-us")[0]||f("en-gb")[0]||f("en")[0]||null}
+if(SUP){speechSynthesis.getVoices();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){speechSynthesis.getVoices()})}
+function clearPlay(){if(curBtn){curBtn.classList.remove("play");curBtn.textContent=curBtn.dataset.label;curBtn=null}if(curCard){curCard.classList.remove("on");curCard=null}}
+function stopAudio(){if(SUP)speechSynthesis.cancel();clearPlay()}
+function speak(text,btn,card){
+ var w=$("warn");
+ if(!SUP){w.style.display="block";w.textContent="🔇 Audio is not supported in this browser. Please try Chrome, Edge, Safari, or Firefox on a device with sound.";toast("Audio is not available in this browser.");return}
+ speechSynthesis.cancel();clearPlay();
+ card.dataset.last=text;
+ var u=new SpeechSynthesisUtterance(text),v=voice();
+ u.lang=v?v.lang.replace("_","-"):"en-US";if(v)u.voice=v;u.rate=.9;u.pitch=1;u.volume=1;
+ if(SUP&&speechSynthesis.getVoices().length&&!v){w.style.display="block";w.textContent="ℹ️ No English voice was found on this device. Pronunciation may sound different. Install an English text-to-speech voice in your device settings."}else{w.style.display="none"}
+ var mine=u;
+ u.onstart=function(){curBtn=btn;curCard=card;btn.dataset.label=btn.dataset.label||btn.textContent;btn.classList.add("play");btn.textContent="🔊 Playing…";card.classList.add("on")};
+ u.onend=function(){if(curBtn===btn)clearPlay()};
+ u.onerror=function(e){if(e&&(e.error==="interrupted"||e.error==="canceled"))return;clearPlay();toast("Sorry, audio could not be played. Check your volume or try another browser.")};
+ btn.dataset.label=btn.dataset.label||btn.textContent;
+ setTimeout(function(){speechSynthesis.speak(mine)},60);
+ setTimeout(function(){if(SUP&&!speechSynthesis.speaking&&!speechSynthesis.pending&&curBtn!==btn){toast("No sound started. Check your device volume or silent mode.")}},1800);
+}
+
+/* ---------- VOCAB CARDS ---------- */
+function cardHTML(x,i){var e=ent(x.w);
+ return '<article class="card'+(e.m?" mastered":"")+'" data-w="'+esc(x.w)+'"><div class="ill b'+x.bg+'" role="img" aria-label="Illustration: '+esc(x.w)+'">'+x.ill+'</div><div class="cb">'
+ +'<h3><span>'+(i+1)+'. '+esc(x.w)+'</span><span class="tag">'+esc(x.pos)+'</span></h3>'
+ +'<div class="row"><b>Pronunciation:</b> <span class="ipa">'+esc(x.ipa)+'</span></div>'
+ +'<div class="row"><b>Meaning:</b> '+esc(x.mean)+'</div><div class="row"><b>Definition:</b> '+esc(x.def)+'</div>'
+ +'<div class="row"><b>Example:</b> '+esc(x.ex)+'</div><div class="row"><b>Translation:</b> '+esc(x.tr)+'</div>'
+ +'<div class="audio"><button class="btn s" data-a="word">🔊 Listen to Pronunciation</button><button class="btn s g" data-a="ex">🔊 Hear Example Sentence</button><button class="btn s" data-a="rep">🔁 Replay</button><button class="btn s r" data-a="stop">⏹ Stop Audio</button></div>'
+ +'<label>Personal practice</label><textarea data-f="txt" placeholder="Write your own sentence with “'+esc(x.w)+'”…">'+esc(e.txt)+'</textarea>'
+ +'<label>Learning date</label><input type="date" data-f="date" value="'+esc(e.date)+'">'
+ +'<div class="chk"><label><input type="checkbox" data-f="r"'+(e.r?" checked":"")+'> Read Aloud</label><label><input type="checkbox" data-f="w"'+(e.w?" checked":"")+'> Writing</label><label><input type="checkbox" data-f="u"'+(e.u?" checked":"")+'> Used in a Sentence</label></div>'
+ +'<label style="color:var(--forest)"><input type="checkbox" data-f="m"'+(e.m?" checked":"")+'> 🌟 Mastered</label></div></article>'}
+function renderCards(){var q=$("q").value.trim().toLowerCase(),h="",n=0;
+ V.forEach(function(x,i){if(q&&(x.w+" "+x.mean+" "+x.def+" "+x.tr+" "+x.ex+" "+x.pos).toLowerCase().indexOf(q)<0)return;n++;h+=cardHTML(x,i)});
+ $("cards").innerHTML=h||'<p>No words found. Try another search or press Clear.</p>';
+ $("count").textContent="Showing "+n+" of 30 words"}
+$("q").addEventListener("input",function(){stopAudio();renderCards()});
+$("clr").onclick=function(){$("q").value="";renderCards()};
+$("stopAll").onclick=stopAudio;
+$("cards").addEventListener("click",function(ev){var b=ev.target.closest("button[data-a]");if(!b)return;var c=b.closest(".card"),x=V.filter(function(v){return v.w===c.dataset.w})[0],a=b.dataset.a;
+ if(a==="word")speak(x.w,b,c);else if(a==="ex")speak(x.ex,b,c);else if(a==="stop"){stopAudio()}
+ else{var rb=c.querySelector('[data-a="word"]');speak(c.dataset.last||x.w,b,c)}});
+$("cards").addEventListener("input",function(ev){var t=ev.target,f=t.dataset.f;if(!f)return;var c=t.closest(".card"),e=ent(c.dataset.w);
+ if(t.type==="checkbox"){e[f]=t.checked;if(t.checked&&!e.date){e.date=today();c.querySelector('[data-f="date"]').value=e.date}}else e[f]=t.value;
+ if(f==="m"){c.classList.toggle("mastered",e.m);renderProgress()}save()});
+
+/* ---------- PROGRESS ---------- */
+function renderProgress(){var n=mastered(),p=Math.round(n/30*100);$("pN").textContent=n;$("pP").textContent=p+"%";$("pFill").style.width=p+"%";$("pBar").setAttribute("aria-valuenow",p);
+ $("pMsg").textContent=n===30?"🌟 Amazing! You mastered all 30 nature words!":n>=15?"🌳 Great job! You are over halfway through the forest.":n>0?"🌱 Your vocabulary is starting to grow!":"Mark words as mastered to watch your forest grow.";
+ $("chips").innerHTML=V.map(function(x){var m=ent(x.w).m;return '<button class="chip'+(m?" m":"")+'" data-w="'+esc(x.w)+'" aria-pressed="'+m+'">'+(m?"🌳 ":"🌱 ")+esc(x.w)+'</button>'}).join("");
+ renderSummary()}
+$("chips").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;var e=ent(b.dataset.w);e.m=!e.m;if(e.m&&!e.date)e.date=today();save();renderProgress();renderCards()});
+
+/* ---------- IDENTITY ---------- */
+[["fName","name"],["fClass","cls"],["fCourse","course"]].forEach(function(p){var el=$(p[0]);el.value=S.id[p[1]]||"";el.addEventListener("input",function(){S.id[p[1]]=el.value;save();$("idSaved").textContent="✓ Saved";renderSummary()})});
+
+/* ---------- JOURNAL ---------- */
+function renderJournal(){$("jList").innerHTML=S.j.length?S.j.map(function(e,i){return '<div class="entry"><b>'+esc(e.date)+'</b> <button class="btn s r" data-del="'+i+'" style="float:right">Delete</button><div><b>Vocabulary:</b> '+esc(e.vocab)+'</div><div><b>Activities:</b> '+esc(e.act)+'</div><div><b>Difficulties / Notes:</b> '+esc(e.note)+'</div></div>'}).join(""):'<p>No journal entries yet. Add your first entry above.</p>'}
+$("jDate").value=today();
+$("jAdd").onclick=function(){var e={date:$("jDate").value,vocab:$("jVocab").value.trim(),act:$("jAct").value.trim(),note:$("jNote").value.trim()};
+ if(!e.date||!e.vocab||!e.act){toast("Please fill in the date, vocabulary learned, and learning activities.");return}
+ S.j.unshift(e);save();$("jVocab").value=$("jAct").value=$("jNote").value="";renderJournal();renderSummary();toast("Journal entry added 🌿")};
+$("jList").addEventListener("click",function(ev){var b=ev.target.closest("[data-del]");if(!b)return;if(confirm("Delete this journal entry?")){S.j.splice(+b.dataset.del,1);save();renderJournal();renderSummary()}});
+
+/* ---------- ASSESSMENT ---------- */
+$("aBody").innerHTML=AS.map(function(s,i){return "<tr><td>"+esc(s)+"</td>"+["Not Yet","Satisfactory","Good"].map(function(o){return '<td><label style="margin:0"><input type="radio" name="a'+i+'" value="'+o+'"'+(S.a[i]===o?" checked":"")+' aria-label="'+o+'"></label></td>'}).join("")+"</tr>"}).join("");
+$("aBody").addEventListener("change",function(ev){var t=ev.target;if(t.type==="radio"){S.a[t.name.slice(1)]=t.value;save()}});
+["r1","r2","r3"].forEach(function(k){var el=$(k);el.value=S.r[k]||"";el.addEventListener("input",function(){S.r[k]=el.value;save()})});
+
+/* ---------- SUBMIT ---------- */
+function renderSummary(){$("sumPrev").innerHTML="<p><b>Name:</b> "+esc(S.id.name||"—")+" · <b>Class:</b> "+esc(S.id.cls||"—")+" · <b>Course:</b> "+esc(S.id.course||"—")+"<br><b>Mastered words:</b> "+mastered()+" / 30 · <b>Journal entries:</b> "+S.j.length+"</p>"}
+$("subBtn").onclick=function(){
+ if(!S.id.name.trim()||!S.id.cls.trim()){toast("Please complete your name and class in Student Identity first.");location.hash="#identity";return}
+ if(!confirm("Submit your logbook now? You can submit again later if you update it."))return;
+ var snap=JSON.parse(JSON.stringify(S)),subs=getSubs();
+ var rec={id:Date.now(),date:new Date().toLocaleString(),name:S.id.name,cls:S.id.cls,course:S.id.course,mastered:mastered(),data:snap};
+ subs.push(rec);try{localStorage.setItem(SUBKEY,JSON.stringify(subs))}catch(e){toast("Could not submit: storage unavailable.");return}
+ $("subMsg").textContent="✅ Logbook submitted on "+rec.date+". Well done, "+rec.name+"!";renderTeacher()};
+
+/* ---------- TEACHER ---------- */
+function renderTeacher(){var s=getSubs();$("tBody").innerHTML=s.length?s.map(function(r,i){return "<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+esc(r.cls)+"</td><td>"+r.mastered+" / 30</td><td>"+esc(r.date)+'</td><td><button class="btn s g" data-view="'+i+'">View</button> <button class="btn s r" data-rm="'+i+'">Delete</button></td></tr>'}).join(""):'<tr><td colspan="6">No submissions yet.</td></tr>'}
+function view(i){var r=getSubs()[i];if(!r)return;var d=r.data,h='<div class="paper" style="margin-top:14px"><h3>'+esc(r.name)+' – '+esc(r.cls)+'</h3><p><b>Course:</b> '+esc(r.course)+' · <b>Submitted:</b> '+esc(r.date)+' · <b>Mastered:</b> '+r.mastered+'/30</p><h3>Vocabulary practice</h3><div class="wrap"><table><thead><tr><th>Word</th><th>Mastered</th><th>Read</th><th>Write</th><th>Used</th><th>Date</th><th>Practice</th></tr></thead><tbody>';
+ V.forEach(function(x){var e=d.v[x.w]||{};h+="<tr><td>"+esc(x.w)+"</td><td>"+(e.m?"✔":"")+"</td><td>"+(e.r?"✔":"")+"</td><td>"+(e.w?"✔":"")+"</td><td>"+(e.u?"✔":"")+"</td><td>"+esc(e.date)+"</td><td>"+esc(e.txt)+"</td></tr>"});
+ h+="</tbody></table></div><h3>Weekly journal</h3>"+((d.j||[]).map(function(e){return '<div class="entry"><b>'+esc(e.date)+"</b><br>"+esc(e.vocab)+"<br>"+esc(e.act)+"<br><i>"+esc(e.note)+"</i></div>"}).join("")||"<p>None.</p>")+"<h3>Self-assessment</h3><ul>"+AS.map(function(s,k){return "<li>"+esc(s)+" – <b>"+esc((d.a||{})[k]||"Not answered")+"</b></li>"}).join("")+"</ul><h3>Reflection</h3><p><b>Words I remember most easily and why:</b> "+esc(d.r.r1)+"</p><p><b>Difficult words and my learning plan:</b> "+esc(d.r.r2)+"</p><p><b>What I want to improve:</b> "+esc(d.r.r3)+'</p><button class="btn s" id="hideD">Close details</button></div>';
+ $("detail").innerHTML=h;$("hideD").onclick=function(){$("detail").innerHTML=""};$("detail").scrollIntoView({behavior:"smooth"})}
+$("tBody").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;if(b.dataset.view!=null)view(+b.dataset.view);else if(b.dataset.rm!=null&&confirm("Delete this submission?")){var s=getSubs();s.splice(+b.dataset.rm,1);localStorage.setItem(SUBKEY,JSON.stringify(s));$("detail").innerHTML="";renderTeacher()}});
+$("refresh").onclick=function(){renderTeacher();toast("Dashboard refreshed")};
+$("clearSub").onclick=function(){if(confirm("Delete ALL submissions? This cannot be undone.")){localStorage.removeItem(SUBKEY);$("detail").innerHTML="";renderTeacher()}};
+$("csv").onclick=function(){var s=getSubs();if(!s.length){toast("No submissions to download yet.");return}
+ var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'},rows=[["No","Student Name","Class","Course","Mastered Words","Percentage","Submission Date","Journal Entries"]];
+ s.forEach(function(r,i){rows.push([i+1,r.name,r.cls,r.course,r.mastered+"/30",Math.round(r.mastered/30*100)+"%",r.date,(r.data.j||[]).length])});
+ var blob=new Blob(["\ufeff"+rows.map(function(r){return r.map(q).join(",")}).join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="VocabExplore_Nature_Submissions.csv";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},500)};
+
+load();["fName","fClass","fCourse"].forEach(function(id,i){$(id).value=S.id[["name","cls","course"][i]]||""});
+["r1","r2","r3"].forEach(function(k){$(k).value=S.r[k]||""});
+renderCards();renderProgress();renderJournal();renderTeacher();
+if(!SUP){$("warn").style.display="block";$("warn").textContent="🔇 Audio is not supported in this browser. Please try Chrome, Edge, Safari, or Firefox."}
+window.addEventListener("pagehide",stopAudio);
+})();
+</script>
+</body>
+</html>
